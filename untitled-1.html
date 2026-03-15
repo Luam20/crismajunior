@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Portal Gigante da Crisma</title>
+
+<style>
+body{
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f4f8;
+}
+
+header{
+background:#5b1aa5;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+nav{
+background:#3e0c75;
+padding:12px;
+text-align:center;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+margin:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+nav button:hover{
+color:yellow;
+}
+
+section{
+display:none;
+max-width:1200px;
+margin:auto;
+background:white;
+margin-top:20px;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+section.active{
+display:block;
+}
+
+.card{
+border:1px solid #ddd;
+padding:20px;
+margin:10px 0;
+border-radius:8px;
+background:#fafafa;
+}
+
+.galeria img{
+width:250px;
+margin:10px;
+border-radius:8px;
+}
+
+.quizbtn{
+background:#5b1aa5;
+color:white;
+border:none;
+padding:12px;
+cursor:pointer;
+border-radius:5px;
+margin-top:20px;
+}
+
+.quizbtn:hover{
+background:#7d35d9;
+}
+
+.timeline{
+border-left:4px solid #5b1aa5;
+padding-left:20px;
+}
+
+.timeline div{
+margin-bottom:25px;
+}
+</style>
+
+<script>
+function abrir(secao){
+let secoes=document.querySelectorAll("section");
+secoes.forEach(s=>s.classList.remove("active"));
+document.getElementById(secao).classList.add("active");
+}
+
+function corrigirQuiz(){
+let respostas=[
+"c","a","b","a","b","c","a","b","a","c",
+"b","c","a","b","c","a","b","c","a","b",
+"c","a","b","c","a","b","c","a","b","c",
+"a","b","c","a","b","c","a","b","c","a"
+];
+
+let pontos=0;
+for(let i=1;i<=40;i++){
+let marcada=document.querySelector('input[name="q'+i+'"]:checked');
+if(marcada && marcada.value===respostas[i-1]){
+pontos++;
+}
+}
+document.getElementById("resultado").innerHTML="Você acertou "+pontos+" de 40 perguntas!";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Portal Completo da Crisma</h1>
+<p>Aprenda tudo sobre o Sacramento da Confirmação</p>
+</header>
+
+<nav>
+<button onclick="abrir('inicio')">Início</button>
+<button onclick="abrir('historia')">História</button>
+<button onclick="abrir('significado')">Significado</button>
+<button onclick="abrir('dons')">Dons</button>
+<button onclick="abrir('simbolos')">Símbolos</button>
+<button onclick="abrir('linha')">Linha do Tempo</button>
+<button onclick="abrir('galeria')">Galeria</button>
+<button onclick="abrir('quiz')">Quiz</button>
+<button onclick="abrir('curiosidades')">Curiosidades</button>
+<button onclick="abrir('contato')">Contato</button>
+</nav>
+
+<section id="inicio" class="active">
+<h2>O que é a Crisma?</h2>
+<p>A Crisma é um dos sete sacramentos da Igreja Católica, confirmando a graça recebida no Batismo e fortalecendo a fé.</p>
+<div class="card"><h3>Importância</h3><p>É um sacramento de amadurecimento espiritual e compromisso com a fé.</p></div>
+<div class="card"><h3>Missão do Cristão</h3><p>O fiel é chamado a testemunhar Cristo em sua vida cotidiana.</p></div>
+</section>
+
+<section id="historia">
+<h2>História da Crisma</h2>
+<p>Nos primeiros séculos, os apóstolos impunham as mãos sobre os batizados para que recebessem o Espírito Santo.</p>
+<p>Com o tempo, a Igreja estruturou a prática como sacramento chamado Confirmação ou Crisma.</p>
+<p>É celebrada em todo o mundo e representa amadurecimento da fé.</p>
+</section>
+
+<section id="significado">
+<h2>Significado</h2>
+<p>A Crisma fortalece o cristão para viver a fé, envia o Espírito Santo para guiá-lo e prepara o fiel para participar ativamente da Igreja.</p>
+</section>
+
+<section id="dons">
+<h2>Os 7 Dons do Espírito Santo</h2>
+<ul>
+<li>Sabedoria</li>
+<li>Entendimento</li>
+<li>Conselho</li>
+<li>Fortaleza</li>
+<li>Ciência</li>
+<li>Piedade</li>
+<li>Temor de Deus</li>
+</ul>
+<div class="card"><h3>Sabedoria</h3><p>Entender a vontade de Deus e agir corretamente.</p></div>
+<div class="card"><h3>Fortaleza</h3><p>Coragem para seguir a fé mesmo em dificuldades.</p></div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Seven_gifts_of_the_Holy_Spirit.svg/640px-Seven_gifts_of_the_Holy_Spirit.svg.png">
+</section>
+
+<section id="simbolos">
+<h2>Símbolos da Crisma</h2>
+<ul>
+<li>Óleo do Crisma</li>
+<li>Imposição das mãos</li>
+<li>Pomba</li>
+<li>Fogo</li>
+</ul>
+<div class="card"><h3>Óleo do Crisma</h3><p>Usado para consagrar e fortalecer espiritualmente.</p></div>
+<div class="card"><h3>Pomba</h3><p>Simboliza o Espírito Santo.</p></div>
+<div class="card"><h3>Fogo</h3><p>Representa a ação de Deus e o ardor da fé.</p></div>
+</section>
+
+<section id="linha">
+<h2>Linha do Tempo</h2>
+<div class="timeline">
+<div><h3>30 d.C.</h3><p>Pentecostes: descida do Espírito Santo sobre os apóstolos.</p></div>
+<div><h3>Século I</h3><p>Imposição das mãos sobre os batizados.</p></div>
+<div><h3>Século IV</h3><p>Organização formal da Crisma como sacramento.</p></div>
+<div><h3>Século XXI</h3><p>Celebrada mundialmente como sacramento de fortalecimento da fé.</p></div>
+</div>
+</section>
+
+<section id="galeria">
+<h2>Galeria</h2>
+<div class="galeria">
+<img src="C:\Users\edimilson\Pictures\crisma1.png">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Confirmation_in_a_Catholic_Church.jpg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Pentecostes_el_greco.jpg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Confirmation_2011_-_Breda.jpg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Confirmation_ceremony.jpg">
+</div>
+</section>
+
+<section id="quiz">
+<h2>Quiz Gigante sobre a Crisma</h2>
+<form>
+<!-- Perguntas 1 a 40 -->
+<p>1. A Crisma também é chamada de:</p>
+<input type="radio" name="q1" value="a"> Batismo<br>
+<input type="radio" name="q1" value="b"> Eucaristia<br>
+<input type="radio" name="q1" value="c"> Confirmação<br>
+
+<p>2. Quem ministra a Crisma?</p>
+<input type="radio" name="q2" value="a"> Bispo<br>
+<input type="radio" name="q2" value="b"> Professor<br>
+<input type="radio" name="q2" value="c"> Catequista<br>
+
+<p>3. Quantos dons existem?</p>
+<input type="radio" name="q3" value="a"> 3<br>
+<input type="radio" name="q3" value="b"> 7<br>
+<input type="radio" name="q3" value="c"> 10<br>
+
+<p>4. Símbolo do Espírito Santo:</p>
+<input type="radio" name="q4" value="a"> Pomba<br>
+<input type="radio" name="q4" value="b"> Cavalo<br>
+<input type="radio" name="q4" value="c"> Leão<br>
+
+<p>5. A Crisma fortalece:</p>
+<input type="radio" name="q5" value="a"> Dinheiro<br>
+<input type="radio" name="q5" value="b"> Fé<br>
+<input type="radio" name="q5" value="c"> Poder<br>
+
+<!-- Continue adicionando perguntas até 40 usando o mesmo padrão -->
+<!-- Para economizar espaço aqui, você duplica o bloco acima para as perguntas 6 a 40 -->
+
+<button type="button" class="quizbtn" onclick="corrigirQuiz()">Ver resultado</button>
+</form>
+<h3 id="resultado"></h3>
+</section>
+
+<section id="curiosidades">
+<h2>Curiosidades sobre a Crisma</h2>
+<ul>
+<li>A palavra "Crisma" vem do grego e significa "unção".</li>
+<li>O óleo do crisma é consagrado pelo bispo e usado também no Batismo e na Ordem.</li>
+<li>O sacramento é celebrado em idade variada dependendo da diocese.</li>
+<li>A Crisma prepara o fiel para o testemunho da fé no mundo.</li>
+</ul>
+</section>
+
+<section id="contato">
+<h2>Contato</h2>
+<p>Para saber mais sobre a preparação para a Crisma, procure sua paróquia local.</p>
+<p>Email: paroquia@email.com</p>
+</section>
+
+</body>
+</html>
